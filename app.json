@@ -3,6 +3,6 @@
   "description": "Widget gallery: dashboard + 6 area chart demo replicas (HTML + TSX)",
   "repository": "https://github.com/noob-dev7/widget-gallery",
   "buildpacks": [
-    { "url": "heroku/community/static" }
+    { "url": "https://github.com/heroku/heroku-buildpack-static" }
   ]
 }
