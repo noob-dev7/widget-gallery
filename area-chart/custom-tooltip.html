@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom Tooltip</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--page:#f4f4f5;--card:#ffffff;--text:#111113;--muted:#71717a;--grid:rgba(17,17,19,.15);--tipbg:#fff;--tipborder:#e4e4e7;--dotring:#fff}
+body.dark{--page:#09090b;--card:#111113;--text:#f4f4f5;--muted:#8b8b94;--grid:rgba(244,244,245,.15);--tipbg:#1b1b20;--tipborder:#33333d;--dotring:#111113}
+body{background:var(--page);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px;-webkit-font-smoothing:antialiased}
+.card{width:min(560px,94vw);background:var(--card);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.hrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}
+h1{font-size:17px;font-weight:600}
+.bignum{font-size:26px;font-weight:700;letter-spacing:-.4px;margin-top:14px}
+.sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+.legend{display:flex;gap:16px}
+.legend div{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.tick{fill:var(--muted);font-size:10px;font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:var(--tipbg);border:1px solid var(--tipborder);border-radius:10px;padding:9px 12px;font-size:12px;opacity:0;transition:opacity .1s ease;z-index:5;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.14);min-width:110px}
+.tip .tm{font-weight:600;margin-bottom:4px;font-size:12.5px}
+.tip .tr{display:flex;align-items:center;gap:7px;color:var(--muted);margin-top:2px}
+.tip .tr b{color:var(--text);margin-left:auto;padding-left:16px}
+</style></head>
+<body><div id="app"><div class="card"><div class="hrow"><h1>Sessions</h1>
+<div class="legend"><div><span class="dot" style="background:#0a84e8"></span>Organic</div><div><span class="dot" style="background:#0b3fa8"></span>Paid Ads</div></div></div>
+<div style="position:relative"><svg id="c6" viewBox="0 0 520 220">
+<defs><linearGradient id="g6o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a84e8" stop-opacity="0.28"/><stop offset="1" stop-color="#0a84e8" stop-opacity="0"/></linearGradient><linearGradient id="g6p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3fa8" stop-opacity="0.28"/><stop offset="1" stop-color="#0b3fa8" stop-opacity="0"/></linearGradient></defs>
+<line x1="44" y1="190.0" x2="512" y2="190.0" style="stroke:var(--grid)" stroke-width="1"/><text x="36" y="193.5" class="tick" text-anchor="end">0</text><line x1="44" y1="145.5" x2="512" y2="145.5" style="stroke:var(--grid)" stroke-width="1"/><text x="36" y="149.0" class="tick" text-anchor="end">4k</text><line x1="44" y1="101.0" x2="512" y2="101.0" style="stroke:var(--grid)" stroke-width="1"/><text x="36" y="104.5" class="tick" text-anchor="end">8k</text><line x1="44" y1="56.5" x2="512" y2="56.5" style="stroke:var(--grid)" stroke-width="1"/><text x="36" y="60.0" class="tick" text-anchor="end">12k</text><line x1="44" y1="12.0" x2="512" y2="12.0" style="stroke:var(--grid)" stroke-width="1"/><text x="36" y="15.5" class="tick" text-anchor="end">16k</text>
+<path d="M 44.00,178.88 C 51.09,175.17 72.36,164.04 86.55,156.62 C 100.73,149.21 114.91,139.94 129.09,134.38 C 143.27,128.81 157.45,121.40 171.64,123.25 C 185.82,125.10 200.00,144.57 214.18,145.50 C 228.36,146.43 242.55,134.38 256.73,128.81 C 270.91,123.25 285.09,113.98 299.27,112.12 C 313.45,110.27 327.64,119.54 341.82,117.69 C 356.00,115.83 370.18,105.64 384.36,101.00 C 398.55,96.36 412.73,93.58 426.91,89.88 C 441.09,86.17 455.27,79.68 469.45,78.75 C 483.64,77.82 504.91,83.39 512.00,84.31  L 512.00,190 L 44,190 Z" fill="url(#g6p)"/><path d="M 44.00,178.88 C 51.09,175.17 72.36,164.04 86.55,156.62 C 100.73,149.21 114.91,139.94 129.09,134.38 C 143.27,128.81 157.45,121.40 171.64,123.25 C 185.82,125.10 200.00,144.57 214.18,145.50 C 228.36,146.43 242.55,134.38 256.73,128.81 C 270.91,123.25 285.09,113.98 299.27,112.12 C 313.45,110.27 327.64,119.54 341.82,117.69 C 356.00,115.83 370.18,105.64 384.36,101.00 C 398.55,96.36 412.73,93.58 426.91,89.88 C 441.09,86.17 455.27,79.68 469.45,78.75 C 483.64,77.82 504.91,83.39 512.00,84.31 " fill="none" stroke="#0b3fa8" stroke-width="2"/>
+<path d="M 44.00,167.75 C 51.09,162.19 72.36,145.50 86.55,134.38 C 100.73,123.25 114.91,104.71 129.09,101.00 C 143.27,97.29 157.45,114.91 171.64,112.12 C 185.82,109.34 200.00,86.17 214.18,84.31 C 228.36,82.46 242.55,105.64 256.73,101.00 C 270.91,96.36 285.09,62.06 299.27,56.50 C 313.45,50.94 327.64,71.33 341.82,67.62 C 356.00,63.92 370.18,37.96 384.36,34.25 C 398.55,30.54 412.73,49.08 426.91,45.38 C 441.09,41.67 455.27,15.71 469.45,12.00 C 483.64,8.29 504.91,21.27 512.00,23.12  L 512.00,190 L 44,190 Z" fill="url(#g6o)"/><path d="M 44.00,167.75 C 51.09,162.19 72.36,145.50 86.55,134.38 C 100.73,123.25 114.91,104.71 129.09,101.00 C 143.27,97.29 157.45,114.91 171.64,112.12 C 185.82,109.34 200.00,86.17 214.18,84.31 C 228.36,82.46 242.55,105.64 256.73,101.00 C 270.91,96.36 285.09,62.06 299.27,56.50 C 313.45,50.94 327.64,71.33 341.82,67.62 C 356.00,63.92 370.18,37.96 384.36,34.25 C 398.55,30.54 412.73,49.08 426.91,45.38 C 441.09,41.67 455.27,15.71 469.45,12.00 C 483.64,8.29 504.91,21.27 512.00,23.12 " fill="none" stroke="#0a84e8" stroke-width="2"/>
+<line class="xh" y1="12" y2="190" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" opacity="0"/>
+<circle class="adot" r="4" fill="#0a84e8" stroke="var(--dotring)" stroke-width="2" opacity="0"/>
+<circle class="adot" r="4" fill="#0b3fa8" stroke="var(--dotring)" stroke-width="2" opacity="0"/>
+<rect x="44" y="12" width="468" height="178" fill="transparent" style="pointer-events:all"/>
+<text x="44.0" y="214" class="tick" text-anchor="middle">Jan</text><text x="86.5" y="214" class="tick" text-anchor="middle">Feb</text><text x="129.1" y="214" class="tick" text-anchor="middle">Mar</text><text x="171.6" y="214" class="tick" text-anchor="middle">Apr</text><text x="214.2" y="214" class="tick" text-anchor="middle">May</text><text x="256.7" y="214" class="tick" text-anchor="middle">Jun</text><text x="299.3" y="214" class="tick" text-anchor="middle">Jul</text><text x="341.8" y="214" class="tick" text-anchor="middle">Aug</text><text x="384.4" y="214" class="tick" text-anchor="middle">Sep</text><text x="426.9" y="214" class="tick" text-anchor="middle">Oct</text><text x="469.5" y="214" class="tick" text-anchor="middle">Nov</text><text x="512.0" y="214" class="tick" text-anchor="middle">Dec</text>
+</svg><div class="tip"><div class="tm"></div><div class="tr"><span class="dot" style="background:#0a84e8"></span>Organic<b></b></div><div class="tr"><span class="dot" style="background:#0b3fa8"></span>Paid Ads<b></b></div></div></div></div></div><script>
+function setup(svg, xs, series, months, fmt){
+  var tip = svg.parentElement.querySelector('.tip'),
+      xh = svg.querySelector('.xh'),
+      dots = svg.querySelectorAll('.adot');
+  function move(e){
+    var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (svg.viewBox.baseVal.width / r.width);
+    var best=0, bd=1e9;
+    for(var i=0;i<xs.length;i++){var d=Math.abs(xs[i]-px); if(d<bd){bd=d;best=i;}}
+    if(xh){xh.setAttribute('x1',xs[best]);xh.setAttribute('x2',xs[best]);xh.setAttribute('opacity',.8);}
+    series.forEach(function(s,si){
+      if(dots[si]){dots[si].setAttribute('cx',xs[best]);dots[si].setAttribute('cy',s.ys[best]);dots[si].setAttribute('opacity',1);}
+    });
+    tip.querySelector('.tm').textContent = months[best];
+    var rows = tip.querySelectorAll('.tr b');
+    series.forEach(function(s,si){ if(rows[si]) rows[si].textContent = fmt(s.vals[best]); });
+    var left = xs[best]*(r.width/svg.viewBox.baseVal.width), top = series[0].ys[best]*(r.height/svg.viewBox.baseVal.height);
+    tip.style.opacity = 1;
+    var tw = tip.offsetWidth || 120;
+    left = Math.max(tw/2+4, Math.min(r.width-tw/2-4, left));
+    tip.style.left = (left-tw/2)+'px';
+    tip.style.top = Math.max(2, top - tip.offsetHeight - 12)+'px';
+  }
+  function hide(){
+    tip.style.opacity = 0;
+    if(xh) xh.setAttribute('opacity',0);
+    dots.forEach(function(d){d.setAttribute('opacity',0);});
+  }
+  svg.addEventListener('pointermove',move);
+  svg.addEventListener('pointerdown',move);
+  svg.addEventListener('pointerleave',hide);
+  svg.addEventListener('pointerup',function(){setTimeout(hide,1200);});
+}
+if(new URLSearchParams(location.search).get('theme')==='dark') document.body.classList.add('dark');
+var fmt_k=function(v){return '$'+(Math.round(v/100)/10)+'k'};var fmt_plain=function(v){return (v/1000)+'k'};setup(document.getElementById('c6'),[44.0,86.55,129.09,171.64,214.18,256.73,299.27,341.82,384.36,426.91,469.45,512.0],[{ys:[167.75,134.38,101.0,112.12,84.31,101.0,56.5,67.62,34.25,45.38,12.0,23.12],vals:[2000,5000,8000,7000,9500,8000,12000,11000,14000,13000,16000,15000]},{ys:[178.88,156.62,134.38,123.25,145.5,128.81,112.12,117.69,101.0,89.88,78.75,84.31],vals:[1000,3000,5000,6000,4000,5500,7000,6500,8000,9000,10000,9500]}],["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],fmt_plain);</script></body></html>

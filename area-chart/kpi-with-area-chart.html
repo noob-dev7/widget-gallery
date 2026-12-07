@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KPI With Area Chart</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--page:#f4f4f5;--card:#ffffff;--text:#111113;--muted:#71717a;--grid:rgba(17,17,19,.15);--tipbg:#fff;--tipborder:#e4e4e7;--dotring:#fff}
+body.dark{--page:#09090b;--card:#111113;--text:#f4f4f5;--muted:#8b8b94;--grid:rgba(244,244,245,.15);--tipbg:#1b1b20;--tipborder:#33333d;--dotring:#111113}
+body{background:var(--page);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px;-webkit-font-smoothing:antialiased}
+.card{width:min(560px,94vw);background:var(--card);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.hrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}
+h1{font-size:17px;font-weight:600}
+.bignum{font-size:26px;font-weight:700;letter-spacing:-.4px;margin-top:14px}
+.sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+.legend{display:flex;gap:16px}
+.legend div{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.tick{fill:var(--muted);font-size:10px;font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:var(--tipbg);border:1px solid var(--tipborder);border-radius:10px;padding:9px 12px;font-size:12px;opacity:0;transition:opacity .1s ease;z-index:5;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.14);min-width:110px}
+.tip .tm{font-weight:600;margin-bottom:4px;font-size:12.5px}
+.tip .tr{display:flex;align-items:center;gap:7px;color:var(--muted);margin-top:2px}
+.tip .tr b{color:var(--text);margin-left:auto;padding-left:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+</style></head>
+<body><div id="app"><div class="grid2" style="width:min(830px,94vw)"><div class="card" style="width:auto;margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px">
+<div><div class="sub" style="font-size:13px">Total Revenue</div>
+<div style="font-size:26px;font-weight:700;letter-spacing:-.4px;margin-top:6px">$228,451</div>
+<div style="font-size:12px;margin-top:4px;color:var(--muted)"><span style="color:#17c964;font-weight:600">↑ +3.3%</span> last 30d</div></div>
+<svg viewBox="0 0 178 48" style="width:178px;height:48px;flex-shrink:0"><defs><linearGradient id="k_total" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a84e8" stop-opacity=".3"/><stop offset="1" stop-color="#0a84e8" stop-opacity="0"/></linearGradient></defs>
+<path d="M 2.00,44.00 C 4.64,43.33 12.55,40.33 17.82,40.00 C 23.09,39.67 28.36,42.67 33.64,42.00 C 38.91,41.33 44.18,36.78 49.45,36.00 C 54.73,35.22 60.00,38.00 65.27,37.33 C 70.55,36.67 75.82,32.67 81.09,32.00 C 86.36,31.33 91.64,34.22 96.91,33.33 C 102.18,32.44 107.45,27.56 112.73,26.67 C 118.00,25.78 123.27,29.11 128.55,28.00 C 133.82,26.89 139.09,21.11 144.36,20.00 C 149.64,18.89 154.91,22.67 160.18,21.33 C 165.45,20.00 173.36,13.56 176.00,12.00 L 176.00,48 L 2.00,48 Z" fill="url(#k_total)"/><path d="M 2.00,44.00 C 4.64,43.33 12.55,40.33 17.82,40.00 C 23.09,39.67 28.36,42.67 33.64,42.00 C 38.91,41.33 44.18,36.78 49.45,36.00 C 54.73,35.22 60.00,38.00 65.27,37.33 C 70.55,36.67 75.82,32.67 81.09,32.00 C 86.36,31.33 91.64,34.22 96.91,33.33 C 102.18,32.44 107.45,27.56 112.73,26.67 C 118.00,25.78 123.27,29.11 128.55,28.00 C 133.82,26.89 139.09,21.11 144.36,20.00 C 149.64,18.89 154.91,22.67 160.18,21.33 C 165.45,20.00 173.36,13.56 176.00,12.00 " fill="none" stroke="#0a84e8" stroke-width="1.6"/></svg></div><div class="card" style="width:auto;margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px">
+<div><div class="sub" style="font-size:13px">Bounce Rate</div>
+<div style="font-size:26px;font-weight:700;letter-spacing:-.4px;margin-top:6px">42.3%</div>
+<div style="font-size:12px;margin-top:4px;color:var(--muted)"><span style="color:#f31260;font-weight:600">↓ 5.9%</span> vs last 7d</div></div>
+<svg viewBox="0 0 178 48" style="width:178px;height:48px;flex-shrink:0"><defs><linearGradient id="k_bounce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f31260" stop-opacity=".3"/><stop offset="1" stop-color="#f31260" stop-opacity="0"/></linearGradient></defs>
+<path d="M 2.00,12.00 C 4.64,13.23 12.55,18.56 17.82,19.38 C 23.09,20.21 28.36,15.69 33.64,16.92 C 38.91,18.15 44.18,25.54 49.45,26.77 C 54.73,28.00 60.00,23.49 65.27,24.31 C 70.55,25.13 75.82,30.87 81.09,31.69 C 86.36,32.51 91.64,28.41 96.91,29.23 C 102.18,30.05 107.45,35.79 112.73,36.62 C 118.00,37.44 123.27,33.33 128.55,34.15 C 133.82,34.97 139.09,40.72 144.36,41.54 C 149.64,42.36 154.91,38.67 160.18,39.08 C 165.45,39.49 173.36,43.18 176.00,44.00 L 176.00,48 L 2.00,48 Z" fill="url(#k_bounce)"/><path d="M 2.00,12.00 C 4.64,13.23 12.55,18.56 17.82,19.38 C 23.09,20.21 28.36,15.69 33.64,16.92 C 38.91,18.15 44.18,25.54 49.45,26.77 C 54.73,28.00 60.00,23.49 65.27,24.31 C 70.55,25.13 75.82,30.87 81.09,31.69 C 86.36,32.51 91.64,28.41 96.91,29.23 C 102.18,30.05 107.45,35.79 112.73,36.62 C 118.00,37.44 123.27,33.33 128.55,34.15 C 133.82,34.97 139.09,40.72 144.36,41.54 C 149.64,42.36 154.91,38.67 160.18,39.08 C 165.45,39.49 173.36,43.18 176.00,44.00 " fill="none" stroke="#f31260" stroke-width="1.6"/></svg></div><div class="card" style="width:auto;margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px">
+<div><div class="sub" style="font-size:13px">Active Users</div>
+<div style="font-size:26px;font-weight:700;letter-spacing:-.4px;margin-top:6px">98K</div>
+<div style="font-size:12px;margin-top:4px;color:var(--muted)"><span style="color:#17c964;font-weight:600">↑ +10.9%</span> this month</div></div>
+<svg viewBox="0 0 178 48" style="width:178px;height:48px;flex-shrink:0"><defs><linearGradient id="k_active" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17c964" stop-opacity=".3"/><stop offset="1" stop-color="#17c964" stop-opacity="0"/></linearGradient></defs>
+<path d="M 2.00,44.00 C 4.64,43.35 12.55,40.61 17.82,40.12 C 23.09,39.64 28.36,41.90 33.64,41.09 C 38.91,40.28 44.18,36.08 49.45,35.27 C 54.73,34.46 60.00,37.05 65.27,36.24 C 70.55,35.43 75.82,31.23 81.09,30.42 C 86.36,29.62 91.64,32.36 96.91,31.39 C 102.18,30.42 107.45,25.58 112.73,24.61 C 118.00,23.64 123.27,26.55 128.55,25.58 C 133.82,24.61 139.09,19.76 144.36,18.79 C 149.64,17.82 154.91,20.89 160.18,19.76 C 165.45,18.63 173.36,13.29 176.00,12.00 L 176.00,48 L 2.00,48 Z" fill="url(#k_active)"/><path d="M 2.00,44.00 C 4.64,43.35 12.55,40.61 17.82,40.12 C 23.09,39.64 28.36,41.90 33.64,41.09 C 38.91,40.28 44.18,36.08 49.45,35.27 C 54.73,34.46 60.00,37.05 65.27,36.24 C 70.55,35.43 75.82,31.23 81.09,30.42 C 86.36,29.62 91.64,32.36 96.91,31.39 C 102.18,30.42 107.45,25.58 112.73,24.61 C 118.00,23.64 123.27,26.55 128.55,25.58 C 133.82,24.61 139.09,19.76 144.36,18.79 C 149.64,17.82 154.91,20.89 160.18,19.76 C 165.45,18.63 173.36,13.29 176.00,12.00 " fill="none" stroke="#17c964" stroke-width="1.6"/></svg></div></div></div><script>
+function setup(svg, xs, series, months, fmt){
+  var tip = svg.parentElement.querySelector('.tip'),
+      xh = svg.querySelector('.xh'),
+      dots = svg.querySelectorAll('.adot');
+  function move(e){
+    var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (svg.viewBox.baseVal.width / r.width);
+    var best=0, bd=1e9;
+    for(var i=0;i<xs.length;i++){var d=Math.abs(xs[i]-px); if(d<bd){bd=d;best=i;}}
+    if(xh){xh.setAttribute('x1',xs[best]);xh.setAttribute('x2',xs[best]);xh.setAttribute('opacity',.8);}
+    series.forEach(function(s,si){
+      if(dots[si]){dots[si].setAttribute('cx',xs[best]);dots[si].setAttribute('cy',s.ys[best]);dots[si].setAttribute('opacity',1);}
+    });
+    tip.querySelector('.tm').textContent = months[best];
+    var rows = tip.querySelectorAll('.tr b');
+    series.forEach(function(s,si){ if(rows[si]) rows[si].textContent = fmt(s.vals[best]); });
+    var left = xs[best]*(r.width/svg.viewBox.baseVal.width), top = series[0].ys[best]*(r.height/svg.viewBox.baseVal.height);
+    tip.style.opacity = 1;
+    var tw = tip.offsetWidth || 120;
+    left = Math.max(tw/2+4, Math.min(r.width-tw/2-4, left));
+    tip.style.left = (left-tw/2)+'px';
+    tip.style.top = Math.max(2, top - tip.offsetHeight - 12)+'px';
+  }
+  function hide(){
+    tip.style.opacity = 0;
+    if(xh) xh.setAttribute('opacity',0);
+    dots.forEach(function(d){d.setAttribute('opacity',0);});
+  }
+  svg.addEventListener('pointermove',move);
+  svg.addEventListener('pointerdown',move);
+  svg.addEventListener('pointerleave',hide);
+  svg.addEventListener('pointerup',function(){setTimeout(hide,1200);});
+}
+if(new URLSearchParams(location.search).get('theme')==='dark') document.body.classList.add('dark');
+</script></body></html>

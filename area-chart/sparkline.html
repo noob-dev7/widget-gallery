@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparkline</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--page:#f4f4f5;--card:#ffffff;--text:#111113;--muted:#71717a;--grid:rgba(17,17,19,.15);--tipbg:#fff;--tipborder:#e4e4e7;--dotring:#fff}
+body.dark{--page:#09090b;--card:#111113;--text:#f4f4f5;--muted:#8b8b94;--grid:rgba(244,244,245,.15);--tipbg:#1b1b20;--tipborder:#33333d;--dotring:#111113}
+body{background:var(--page);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px;-webkit-font-smoothing:antialiased}
+.card{width:min(560px,94vw);background:var(--card);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.hrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}
+h1{font-size:17px;font-weight:600}
+.bignum{font-size:26px;font-weight:700;letter-spacing:-.4px;margin-top:14px}
+.sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+.legend{display:flex;gap:16px}
+.legend div{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.tick{fill:var(--muted);font-size:10px;font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:var(--tipbg);border:1px solid var(--tipborder);border-radius:10px;padding:9px 12px;font-size:12px;opacity:0;transition:opacity .1s ease;z-index:5;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.14);min-width:110px}
+.tip .tm{font-weight:600;margin-bottom:4px;font-size:12.5px}
+.tip .tr{display:flex;align-items:center;gap:7px;color:var(--muted);margin-top:2px}
+.tip .tr b{color:var(--text);margin-left:auto;padding-left:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+</style></head>
+<body><div id="app"><div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center"><div><div class="sub" style="font-size:13px">Revenue</div><svg id="s1" viewBox="0 0 257 46" style="width:257px;height:46px;margin-top:10px;display:block"><defs><linearGradient id="g_s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17c964" stop-opacity=".3"/><stop offset="1" stop-color="#17c964" stop-opacity="0"/></linearGradient></defs>
+<path d="M 2.00,40.00 C 5.83,38.97 17.33,34.46 25.00,33.85 C 32.67,33.23 40.33,37.33 48.00,36.31 C 55.67,35.28 63.33,28.51 71.00,27.69 C 78.67,26.87 86.33,32.41 94.00,31.38 C 101.67,30.36 109.33,22.77 117.00,21.54 C 124.67,20.31 132.33,24.82 140.00,24.00 C 147.67,23.18 155.33,17.44 163.00,16.62 C 170.67,15.79 178.33,19.79 186.00,19.08 C 193.67,18.36 201.33,12.92 209.00,12.31 C 216.67,11.69 224.33,16.10 232.00,15.38 C 239.67,14.67 251.17,9.23 255.00,8.00 L 255.00,46 L 2.00,46 Z" fill="url(#g_s1)"/><path d="M 2.00,40.00 C 5.83,38.97 17.33,34.46 25.00,33.85 C 32.67,33.23 40.33,37.33 48.00,36.31 C 55.67,35.28 63.33,28.51 71.00,27.69 C 78.67,26.87 86.33,32.41 94.00,31.38 C 101.67,30.36 109.33,22.77 117.00,21.54 C 124.67,20.31 132.33,24.82 140.00,24.00 C 147.67,23.18 155.33,17.44 163.00,16.62 C 170.67,15.79 178.33,19.79 186.00,19.08 C 193.67,18.36 201.33,12.92 209.00,12.31 C 216.67,11.69 224.33,16.10 232.00,15.38 C 239.67,14.67 251.17,9.23 255.00,8.00 " fill="none" stroke="#17c964" stroke-width="1.6"/></svg></div><div><div class="sub" style="font-size:13px">Churn</div><svg id="s2" viewBox="0 0 257 46" style="width:257px;height:46px;margin-top:10px;display:block"><defs><linearGradient id="g_s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f31260" stop-opacity=".3"/><stop offset="1" stop-color="#f31260" stop-opacity="0"/></linearGradient></defs>
+<path d="M 2.00,8.00 C 5.83,9.33 17.33,15.67 25.00,16.00 C 32.67,16.33 40.33,9.00 48.00,10.00 C 55.67,11.00 63.33,20.67 71.00,22.00 C 78.67,23.33 86.33,17.00 94.00,18.00 C 101.67,19.00 109.33,27.00 117.00,28.00 C 124.67,29.00 132.33,23.33 140.00,24.00 C 147.67,24.67 155.33,31.17 163.00,32.00 C 170.67,32.83 178.33,28.17 186.00,29.00 C 193.67,29.83 201.33,36.17 209.00,37.00 C 216.67,37.83 224.33,33.50 232.00,34.00 C 239.67,34.50 251.17,39.00 255.00,40.00 L 255.00,46 L 2.00,46 Z" fill="url(#g_s2)"/><path d="M 2.00,8.00 C 5.83,9.33 17.33,15.67 25.00,16.00 C 32.67,16.33 40.33,9.00 48.00,10.00 C 55.67,11.00 63.33,20.67 71.00,22.00 C 78.67,23.33 86.33,17.00 94.00,18.00 C 101.67,19.00 109.33,27.00 117.00,28.00 C 124.67,29.00 132.33,23.33 140.00,24.00 C 147.67,24.67 155.33,31.17 163.00,32.00 C 170.67,32.83 178.33,28.17 186.00,29.00 C 193.67,29.83 201.33,36.17 209.00,37.00 C 216.67,37.83 224.33,33.50 232.00,34.00 C 239.67,34.50 251.17,39.00 255.00,40.00 " fill="none" stroke="#f31260" stroke-width="1.6"/></svg></div><div><div class="sub" style="font-size:13px">Users</div><svg id="s3" viewBox="0 0 257 46" style="width:257px;height:46px;margin-top:10px;display:block"><defs><linearGradient id="g_s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a84e8" stop-opacity=".3"/><stop offset="1" stop-color="#0a84e8" stop-opacity="0"/></linearGradient></defs>
+<path d="M 2.00,40.00 C 5.83,39.02 17.33,34.81 25.00,34.11 C 32.67,33.40 40.33,36.63 48.00,35.79 C 55.67,34.95 63.33,29.89 71.00,29.05 C 78.67,28.21 86.33,31.58 94.00,30.74 C 101.67,29.89 109.33,24.84 117.00,24.00 C 124.67,23.16 132.33,26.53 140.00,25.68 C 147.67,24.84 155.33,19.79 163.00,18.95 C 170.67,18.11 178.33,21.61 186.00,20.63 C 193.67,19.65 201.33,14.04 209.00,13.05 C 216.67,12.07 224.33,15.58 232.00,14.74 C 239.67,13.89 251.17,9.12 255.00,8.00 L 255.00,46 L 2.00,46 Z" fill="url(#g_s3)"/><path d="M 2.00,40.00 C 5.83,39.02 17.33,34.81 25.00,34.11 C 32.67,33.40 40.33,36.63 48.00,35.79 C 55.67,34.95 63.33,29.89 71.00,29.05 C 78.67,28.21 86.33,31.58 94.00,30.74 C 101.67,29.89 109.33,24.84 117.00,24.00 C 124.67,23.16 132.33,26.53 140.00,25.68 C 147.67,24.84 155.33,19.79 163.00,18.95 C 170.67,18.11 178.33,21.61 186.00,20.63 C 193.67,19.65 201.33,14.04 209.00,13.05 C 216.67,12.07 224.33,15.58 232.00,14.74 C 239.67,13.89 251.17,9.12 255.00,8.00 " fill="none" stroke="#0a84e8" stroke-width="1.6"/></svg></div></div></div><script>
+function setup(svg, xs, series, months, fmt){
+  var tip = svg.parentElement.querySelector('.tip'),
+      xh = svg.querySelector('.xh'),
+      dots = svg.querySelectorAll('.adot');
+  function move(e){
+    var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (svg.viewBox.baseVal.width / r.width);
+    var best=0, bd=1e9;
+    for(var i=0;i<xs.length;i++){var d=Math.abs(xs[i]-px); if(d<bd){bd=d;best=i;}}
+    if(xh){xh.setAttribute('x1',xs[best]);xh.setAttribute('x2',xs[best]);xh.setAttribute('opacity',.8);}
+    series.forEach(function(s,si){
+      if(dots[si]){dots[si].setAttribute('cx',xs[best]);dots[si].setAttribute('cy',s.ys[best]);dots[si].setAttribute('opacity',1);}
+    });
+    tip.querySelector('.tm').textContent = months[best];
+    var rows = tip.querySelectorAll('.tr b');
+    series.forEach(function(s,si){ if(rows[si]) rows[si].textContent = fmt(s.vals[best]); });
+    var left = xs[best]*(r.width/svg.viewBox.baseVal.width), top = series[0].ys[best]*(r.height/svg.viewBox.baseVal.height);
+    tip.style.opacity = 1;
+    var tw = tip.offsetWidth || 120;
+    left = Math.max(tw/2+4, Math.min(r.width-tw/2-4, left));
+    tip.style.left = (left-tw/2)+'px';
+    tip.style.top = Math.max(2, top - tip.offsetHeight - 12)+'px';
+  }
+  function hide(){
+    tip.style.opacity = 0;
+    if(xh) xh.setAttribute('opacity',0);
+    dots.forEach(function(d){d.setAttribute('opacity',0);});
+  }
+  svg.addEventListener('pointermove',move);
+  svg.addEventListener('pointerdown',move);
+  svg.addEventListener('pointerleave',hide);
+  svg.addEventListener('pointerup',function(){setTimeout(hide,1200);});
+}
+if(new URLSearchParams(location.search).get('theme')==='dark') document.body.classList.add('dark');
+</script></body></html>
